@@ -56,7 +56,7 @@ code{background:#eef3fb;padding:1px 5px;border-radius:4px;font-size:12px}
 <header>
   <h1>金蝶 · 星辰（小微事业部）算法岗｜单公司深潜</h1>
   <p>把「大厂排名里金蝶那一行」展开成一份可决策的报告：口碑实测、与旧排名的对账、岗位判断、AI 落地话术，附本轮抓取技能的改进。</p>
-  <div class="meta">2026-11-27 ｜ 数据：金蝶 FY2025 / 2026H1 财报、2025 ESG、脉脉 44 帖 + 19 篇详情 + 154 条评论、牛客 27 条评价、小红书 418 条结果 / 24 篇详情、猎聘实页</div>
+  <div class="meta"><span style="color:#fde68a">2026-11-28 修订</span> ｜ 数据：金蝶 FY2025 / 2026H1 财报、2025 ESG、脉脉 44 帖 + 19 篇详情 + 154 条评论、牛客 27 条评价、小红书 418 条结果 / 24 篇详情、猎聘实页</div>
 </header>
 
 <div class="cards">
@@ -77,7 +77,7 @@ code{background:#eef3fb;padding:1px 5px;border-radius:4px;font-size:12px}
     <tr><td>年薪中位数</td><td class="num">28 万</td><td class="num">38 / 41</td><td>偏低端</td></tr>
     <tr><td><b>在岗工时</b></td><td class="num"><b>11.5 h</b></td><td class="num">23 / 41</td><td>中等偏长</td></tr>
     <tr><td>时薪</td><td class="num">97 元</td><td class="num">37 / 41</td><td>倒数第 5</td></tr>
-    <tr><td><b>强度得分</b></td><td class="num"><b>0</b></td><td class="num"><b>40 / 41</b></td><td><b>几乎垫底</b>（越低越累）</td></tr>
+    <tr><td><b>强度得分</b></td><td class="num"><b>0</b> <span class="tag t-warn">n=5</span></td><td class="num">40 / 41</td><td><b>表面垫底，但只有 5 条样本</b>——大疆 32 条、字节 101 条。<b>不宜直接横向比</b>，详见第 1.5 节</td></tr>
     <tr><td>满意度得分</td><td class="num">—（原 9.2）</td><td class="num">已剔除</td><td>⚠️ 样本仅 1 条，v3.2 已整维剔除</td></tr>
     <tr><td>样本量</td><td class="num">薪资 14 / 工时 16 / 强度 5 / 满意度 <b>1</b></td><td class="num">—</td><td>满意度只有 1 条，无效</td></tr>
   </table>
@@ -225,6 +225,102 @@ code{background:#eef3fb;padding:1px 5px;border-radius:4px;font-size:12px}
 </section>
 
 <!-- ========== 方法 ========== -->
+<!-- ========== 1.5 精神压力 ========== -->
+<section>
+  <h2>1.5 · 精神压力到底大不大？（把「压力」拆成四层，才能给结论）</h2>
+  <p>「压力大不大」这个问题之所以一直说不清，是因为它被当成一个词用了。拆开看，金蝶的四层压力**完全不同向**：</p>
+
+  <table>
+    <tr><th style="width:150px">压力类型</th><th class="num" style="width:80px">金蝶</th><th>一手证据（脉脉/牛客原帖，非媒体转述）</th></tr>
+    <tr>
+      <td><b>① 人际压力</b><br><span class="muted">领导 PUA / 被骂 / 穿小鞋</span></td>
+      <td class="num" style="color:var(--good)"><b>低</b></td>
+      <td>19 篇详情 + 154 条评论里，<code>pua/骂/羞辱</code> 命中 <b>0 次</b>。反而是「氛围/nice/耐心/带教」命中 <b>21 次</b>，是唯一高频正面词。<br>员工原话：「群里总是有老师在解答各种问题，几乎立马就能给你反馈」</td>
+    </tr>
+    <tr>
+      <td><b>② 绩效压力</b><br><span class="muted">强制分布 / 末位淘汰</span></td>
+      <td class="num" style="color:var(--warn)"><b>中低</b></td>
+      <td>无「361 强制分布」的一手证据；但有「绩效不合格且不调岗就待岗，一个月 2000 元」的爆料（单条信源）。算法岗属「要加人」的一侧，被绩效波及概率低。</td>
+    </tr>
+    <tr>
+      <td><b>③ 工时压力</b><br><span class="muted">熬时长</span></td>
+      <td class="num" style="color:var(--warn)"><b>中高</b></td>
+      <td>技术/产品部在岗中位 <b>12.0h</b>，一手原话「<b>研发中心早 9 晚 9 周六加班</b>」「日均 10h」。<b>但「九点多」不是「十点后」</b>——11 条工时里 21:00 占 3 条、22:00 仅 1 条，运维/客户成功 18:00 准点。</td>
+    </tr>
+    <tr>
+      <td><b>④ 返工 / 无意义感</b><br><span class="muted">需求不过脑、改来改去</span></td>
+      <td class="num" style="color:var(--warn)"><b>中</b></td>
+      <td>一手实证 2 条：<br>「金蝶某产品线<b>让产品提 bug 给开发，bug 前几的产品发红包</b>，开发累死累活周末加班改」（2025-12，13 赞/8 评）<br>「这操作太骚了…开发累死累活周末加班改，结果<b>毛都没有</b>」（2025-12，后端 10 年+）</td>
+    </tr>
+    <tr>
+      <td><b>⑤ 身份焦虑</b><br><span class="muted">低薪 + 技能封闭</span></td>
+      <td class="num" style="color:var(--bad)"><b>高</b></td>
+      <td>这是金蝶最独特的一层，也是最容易被忽略的：<br>「<b>技术栈比较封闭，出去找工作可能会有点受限</b>」<br>「<b>招聘软件已经投烂了</b>」（做两年半星瀚实施，23 岁）<br>「是不是就只能在搞低代码这几个公司里面跳槽」<br>叠加 2-2 档 3/4/5 年全是 30 万不涨 → <b>「我在这里待三年，出去还值钱吗」</b></td>
+    </tr>
+  </table>
+
+  <div class="box good">
+    <b>所以明确结论是：金蝶的精神压力「不大在被人折腾，大在看不到增值」。</b><br>
+    它属于<b>「温水型」压力</b>——不是鞭子抽着你（低 PUA、氛围好、同事友善），而是<b>时间被占住 + 钱涨不动 + 技能在贬值</b>，慢慢把人熬住。<br>
+    对比 <b>「鞭子型」</b>（大疆/字节模式）：目标压得死、绩效分排名、流程把人绕晕——累得外显、痛得明确、但往往有高回报和高跳槽溢价。<br>
+    <b>一句话：金蝶让人「钝」，大厂让人「累」。钝比累更难察觉，但三年后差距更大。</b>
+  </div>
+
+  <h3>为什么「几乎看不到金蝶的高压评价」——四个可量化的原因</h3>
+  <table>
+    <tr><th style="width:170px">原因</th><th>证据</th></tr>
+    <tr><td><b>① 样本量差 5–8 倍</b></td><td>同一份脉脉语料里：大疆被提及 <b>813 次</b>、金蝶 <b>168 次</b>；「公司：X」格式的一手帖 <b>大疆 92 条 vs 金蝶 12 条</b>（7.7 倍）。差评密度不是零，是被稀释了。</td></tr>
+    <tr><td><b>② 差评的「形态」不同</b></td><td>金蝶员工的抱怨以<b>结构化数字</b>存在——「09:00–22:00」填进脉脉工时模板；大疆/字节的抱怨是<b>故事和情绪</b>，在小红书带流量。数字不抓眼，故事才传播。</td></tr>
+    <tr><td><b>③ 变卷是近两年的事</b></td><td>2021 年的一手帖：「其实金蝶还不错，虽然<b>钱少了些</b>，但是<b>工作氛围和强度都好了很多…不卷，不怎么加班</b>」（15 赞/31 评）。<b>标签需要时间沉淀，金蝶还没沉淀完。</b></td></tr>
+    <tr><td><b>④ 关键词被污染</b></td><td>小红书搜「金蝶」74 篇里只有 13 篇跟公司有关——其余是「<b>金色蝴蝶</b>壁纸」「金蝶氛围感壁纸」。这个渠道对金蝶几乎无效。</td></tr>
+  </table>
+
+  <h3>金蝶 vs 大疆：同一语料、同一口径的正面对照</h3>
+  <table>
+    <tr><th>维度</th><th class="num">金蝶</th><th class="num">大疆</th><th>判断</th></tr>
+    <tr><td>在岗工时（中位）</td><td class="num">11.5 h</td><td class="num">12 h</td><td>大疆更长，两者样本都够（16 / 37）</td></tr>
+    <tr><td>强度分（越低越累）</td><td class="num">0 <span class="tag t-warn">n=5</span></td><td class="num">2.1 <span class="tag t-good">n=32</span></td><td><b>不可直接比</b>：金蝶 5 条样本不足以支撑排名</td></tr>
+    <tr><td>年薪中位</td><td class="num">28 万</td><td class="num">60 万</td><td>60 万在金蝶是<b>溢价位</b>（≈T4-1 架构师 64 万）</td></tr>
+    <tr><td>时薪</td><td class="num">97 元</td><td class="num">200 元</td><td>但金蝶给到 60 万后 = <b>209 元</b>，反超</td></tr>
+    <tr><td><b>一手差评集中在</b></td><td>工时数字、返工机制、低薪</td><td><b>「拉胯的氛围，拉胯的基建，压力大到离谱，钱给得多」</b>（20 赞）<br>「内部流程机制混乱，协作机制差」<br>「组织架构变动频繁，流程越来越重型」（8 赞）<br>「一年到头不知道领导是谁」（前大疆员工）</td><td><b>大疆的管理类指控有 14 条一手实证；金蝶是 0 条</b></td></tr>
+  </table>
+  <p class="muted">注意区别：金蝶「没有证据」≠「没有这些问题」；大疆是「有证据」。两者的<b>证据强度不同</b>，不能读成「金蝶更干净」。</p>
+</section>
+
+<!-- ========== 1.6 60万 ========== -->
+<section>
+  <h2>1.6 · 60 万年包的决策坐标</h2>
+  <p>这个岗挂 30–60K × 14（42–84 万），<b>60 万落在 71% 分位</b>，在公司内部是「溢价位」：</p>
+  <table>
+    <tr><th>参照</th><th class="num">数值</th><th>说明</th></tr>
+    <tr><td>金蝶年薪中位</td><td class="num">28 万</td><td>60 万 = 中位的 <b>2.1 倍</b></td></tr>
+    <tr><td>3-2 产品经理（10 年+）</td><td class="num">49.5 万</td><td>—</td></tr>
+    <tr><td>T4-1 架构师（10 年+）</td><td class="num">64 万</td><td><b>60 万 ≈ 逼近技术序列天花板</b></td></tr>
+  </table>
+
+  <h3>关键换算：60 万把金蝶的「性价比」补平了</h3>
+  <table>
+    <tr><th>组合</th><th class="num">工时</th><th class="num">年薪</th><th class="num">时薪</th></tr>
+    <tr><td>金蝶（中位）</td><td class="num">11.5 h</td><td class="num">28 万</td><td class="num" style="color:var(--bad)">97 元</td></tr>
+    <tr><td><b>金蝶（给到 60 万）</b></td><td class="num">11.5 h</td><td class="num">60 万</td><td class="num" style="color:var(--good)"><b>209 元</b></td></tr>
+    <tr><td>大疆（60 万）</td><td class="num">12 h</td><td class="num">60 万</td><td class="num">200 元</td></tr>
+    <tr><td>字节（60 万）</td><td class="num">11.5 h</td><td class="num">60 万</td><td class="num">209 元</td></tr>
+  </table>
+
+  <div class="box warn">
+    <b>如果目标是「生活质量」，判断标准不该是「公司类型」，而是「工时」。</b><br>
+    从 41 家榜单里挑工时不长的：<b>联想 9h / Shopee 9.5h / 贝壳 10h / B站 10h</b>——这些公司若也能给 60 万，时薪（240–267 元）<b>全面高于金蝶的 209</b>。<br>
+    但如果手上的 60 万 offer 只有「字节 / 大疆 / 拼多多」这类（11.5–12h、强度分 1.4–1.9），<b>金蝶在精神消耗上更划算</b>（低 PUA 证据 + 氛围好 + 稳定）。
+  </div>
+
+  <h3>去金蝶，60 万必须问清的三件事</h3>
+  <ol>
+    <li><b>定级</b>：「60 万定的是 3-1 还是 3-2？」——2-2 卡口是真实的（3/4/5 年全 30 万），定级决定你 3 年后能不能涨。</li>
+    <li><b>KPI</b>：「这个岗第一年的验收标准是什么？」——0-1 新岗 + 高薪孤岛，「高薪低产」是最容易被优化的画像。</li>
+    <li><b>包的构成</b>：「base 多少？14 还是 15 薪？年终按几个月核算？（金蝶 <b>4 月下旬</b>才发年终）」</li>
+  </ol>
+</section>
+
 <section>
   <h2>方法与局限</h2>
   <ul>
