@@ -60,7 +60,7 @@ code{background:#eef3fb;padding:1px 5px;border-radius:4px;font-size:12px}
 </header>
 
 <div class="cards">
-  <div class="kpi"><div class="n">25 / 41</div><div class="l">旧排名综合位次（v3.1）</div></div>
+  <div class="kpi"><div class="n">40 / 41</div><div class="l">综合位次（v3.2 修复后）</div></div>
   <div class="kpi"><div class="n">11.5→12 h</div><div class="l">在岗工时：旧数据 → 本次实测</div></div>
   <div class="kpi"><div class="n">18.74%</div><div class="l">离职率（软件行业 22.8%）</div></div>
   <div class="kpi"><div class="n">86.0%</div><div class="l">云服务收入占比（2026H1）</div></div>
@@ -73,17 +73,17 @@ code{background:#eef3fb;padding:1px 5px;border-radius:4px;font-size:12px}
 
   <table>
     <tr><th>旧排名指标</th><th class="num">数值</th><th class="num">在 41 家中位次</th><th>当时含义</th></tr>
-    <tr><td>综合得分</td><td class="num"><b>2.5</b></td><td class="num"><b>第 25 名</b></td><td>中下游（榜首 Shopee 5.7，榜尾奇瑞 0.7）</td></tr>
+    <tr><td>综合得分</td><td class="num"><b>0.4</b></td><td class="num"><b>第 40 名</b></td><td>接近榜尾（榜首 Shopee 5.7，榜尾奇瑞 0.7）</td></tr>
     <tr><td>年薪中位数</td><td class="num">28 万</td><td class="num">38 / 41</td><td>偏低端</td></tr>
     <tr><td><b>在岗工时</b></td><td class="num"><b>11.5 h</b></td><td class="num">23 / 41</td><td>中等偏长</td></tr>
     <tr><td>时薪</td><td class="num">97 元</td><td class="num">37 / 41</td><td>倒数第 5</td></tr>
     <tr><td><b>强度得分</b></td><td class="num"><b>0</b></td><td class="num"><b>40 / 41</b></td><td><b>几乎垫底</b>（越低越累）</td></tr>
-    <tr><td>满意度得分</td><td class="num">9.2</td><td class="num">1 / 41</td><td>⚠️ 见下方口径纠正</td></tr>
+    <tr><td>满意度得分</td><td class="num">—（原 9.2）</td><td class="num">已剔除</td><td>⚠️ 样本仅 1 条，v3.2 已整维剔除</td></tr>
     <tr><td>样本量</td><td class="num">薪资 14 / 工时 16 / 强度 5 / 满意度 <b>1</b></td><td class="num">—</td><td>满意度只有 1 条，无效</td></tr>
   </table>
 
   <div class="box bad">
-    <b>必须纠正旧报告的一处误导：</b>那一行「满意度得分 9.2、全场第 1」是<b>基于 1 条样本</b>算出来的（<code>samples.satisfy = 1</code>）。单条样本在统计上不成立，不能用来证明「金蝶员工满意度最高」。这也是本站一贯的原则：<b>样本 &lt; 10 只能标「样本不足」，不能给高分</b>。本次实测用 154 条评论 + 27 条牛客评价重做了满意度，结论完全不同（见第 1 节）。
+    <b>必须纠正旧报告的一处误导：</b>那一行「满意度得分 9.2、全场第 1」是<b>基于 1 条样本</b>算出来的（<code>samples.satisfy = 1</code>）。单条样本在统计上不成立，不能用来证明「金蝶员工满意度最高」。这也是本站一贯的原则：<b>样本 &lt; 10 只能标「样本不足」，不能给高分</b>。本次实测用 154 条评论 + 27 条牛客评价重做了满意度，结论完全不同（见第 1 节）。<br><b>已修：</b>2026-11-27 已把「满意度样本 &lt; 10 条即整维剔除」写进打分脚本（v3.2），大厂总榜同批重算——<b>金蝶由第 25 名降至第 40 名，综合分 2.5 → 0.4</b>，满意度单元格改为「剔除」标注，不再输出分数。
   </div>
 
   <h3>旧数据与本次实测的交叉验证</h3>
@@ -91,7 +91,7 @@ code{background:#eef3fb;padding:1px 5px;border-radius:4px;font-size:12px}
     <tr><th>维度</th><th>旧排名（11-13）</th><th>本次实测（11-27）</th><th>结论</th></tr>
     <tr><td>工时</td><td>11.5 h（n=16）</td><td>技术/产品部中位数 <b>12.0 h</b>（n=6），全员中位 11.5 h（n=11）</td><td><span class="tag t-good">互相印证</span> 两次独立采集落在 11.5–12 h</td></tr>
     <tr><td>强度</td><td>得分 0，第 40/41</td><td>11 条里 55% 在 19 点后下班，最晚 22:00；员工原话「研发中心早 9 晚 9 周六加班」</td><td><span class="tag t-good">互相印证</span></td></tr>
-    <tr><td>满意度</td><td>9.2（n=1，无效）</td><td>六维实测综合 <b>4.1 / 10</b>；人对人 6.5、流程 3.0</td><td><span class="tag t-bad">旧结论作废</span></td></tr>
+    <tr><td>满意度</td><td>9.2（n=1，无效）</td><td>六维实测综合 <b>4.1 / 10</b>；人对人 6.5、流程 3.0</td><td><span class="tag t-bad">旧结论作废并已修正</span></td></tr>
     <tr><td>时薪</td><td>97 元，第 37/41</td><td>本岗 30–60K×14 → 若按 12 h 折算，时薪仍偏低</td><td><span class="tag t-good">方向一致</span></td></tr>
   </table>
   <p class="muted">一句话：<b>旧排名把金蝶判为「工时偏长、强度垫底、时薪低」的中下游公司，这个判断是稳的；唯一错的是那条「满意度第 1」，源于样本量 1。</b></p>
