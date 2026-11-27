@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金蝶 · 星辰算法岗｜口碑实测与旧排名对账 2026-11</title>
+<style>
+:root{--bg:#f5f7fa;--panel:#fff;--ink:#1f2329;--sub:#5f6b7a;--line:#e3e8ef;--brand:#1a5fb4;--good:#0f7b48;--warn:#b26a00;--bad:#c0392b;--chip:#eef3fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 70px}
+header{background:linear-gradient(135deg,#1a5fb4,#2b7fd4);color:#fff;border-radius:14px;padding:28px 32px;margin-bottom:18px}
+header h1{margin:0 0 6px;font-size:25px}
+header p{margin:0;opacity:.93;font-size:13px}
+header .meta{margin-top:12px;font-size:12px;opacity:.82}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.kpi .n{font-size:22px;font-weight:700;color:var(--brand);line-height:1.3}
+.kpi .l{font-size:12px;color:var(--sub);margin-top:3px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--brand)}
+p{margin:7px 0}
+.muted{color:var(--sub);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafbfd}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:600}
+.t-good{background:#e6f4ec;color:var(--good)}
+.t-warn{background:#fdf1e0;color:var(--warn)}
+.t-bad{background:#fbeae8;color:var(--bad)}
+.t-brand{background:var(--chip);color:var(--brand)}
+.box{border-left:3px solid var(--brand);background:#f8fafd;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.box.warn{border-left-color:var(--warn);background:#fffaf1}
+.box.bad{border-left-color:var(--bad);background:#fdf5f4}
+.box.good{border-left-color:var(--good);background:#f4faf6}
+ul,ol{margin:8px 0;padding-left:20px}
+li{margin:4px 0}
+.q{background:#1f2329;color:#e8eaed;border-radius:9px;padding:13px 16px;margin:10px 0;font-size:13px}
+.q .lb{display:block;font-size:11px;letter-spacing:.1em;color:#8ab4f8;margin-bottom:5px;font-weight:700}
+.q b{color:#fdd663}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.foot{color:var(--sub);font-size:12px;text-align:center;margin-top:26px}
+code{background:#eef3fb;padding:1px 5px;border-radius:4px;font-size:12px}
+.bar{height:14px;background:#eef3fb;border-radius:3px;overflow:hidden;margin:2px 0}
+.bar i{display:block;height:100%}
+.brow{display:grid;grid-template-columns:120px 1fr 56px;gap:8px;align-items:center;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>金蝶 · 星辰（小微事业部）算法岗｜单公司深潜</h1>
+  <p>把「大厂排名里金蝶那一行」展开成一份可决策的报告：口碑实测、与旧排名的对账、岗位判断、AI 落地话术，附本轮抓取技能的改进。</p>
+  <div class="meta">2026-11-27 ｜ 数据：金蝶 FY2025 / 2026H1 财报、2025 ESG、脉脉 44 帖 + 19 篇详情 + 154 条评论、牛客 27 条评价、小红书 418 条结果 / 24 篇详情、猎聘实页</div>
+</header>
+
+<div class="cards">
+  <div class="kpi"><div class="n">25 / 41</div><div class="l">旧排名综合位次（v3.1）</div></div>
+  <div class="kpi"><div class="n">11.5→12 h</div><div class="l">在岗工时：旧数据 → 本次实测</div></div>
+  <div class="kpi"><div class="n">18.74%</div><div class="l">离职率（软件行业 22.8%）</div></div>
+  <div class="kpi"><div class="n">86.0%</div><div class="l">云服务收入占比（2026H1）</div></div>
+</div>
+
+<!-- ========== 0. 对账 ========== -->
+<section>
+  <h2>0 · 先回答：旧 WLB 排名里金蝶是什么评价</h2>
+  <p>你印象中的那份报告是本站「互联网大厂多维口碑排名」<b>v3.1（2026-11-13 生成，41 家公司）</b>。金蝶当时那一行原文数据如下：</p>
+
+  <table>
+    <tr><th>旧排名指标</th><th class="num">数值</th><th class="num">在 41 家中位次</th><th>当时含义</th></tr>
+    <tr><td>综合得分</td><td class="num"><b>2.5</b></td><td class="num"><b>第 25 名</b></td><td>中下游（榜首 Shopee 5.7，榜尾奇瑞 0.7）</td></tr>
+    <tr><td>年薪中位数</td><td class="num">28 万</td><td class="num">38 / 41</td><td>偏低端</td></tr>
+    <tr><td><b>在岗工时</b></td><td class="num"><b>11.5 h</b></td><td class="num">23 / 41</td><td>中等偏长</td></tr>
+    <tr><td>时薪</td><td class="num">97 元</td><td class="num">37 / 41</td><td>倒数第 5</td></tr>
+    <tr><td><b>强度得分</b></td><td class="num"><b>0</b></td><td class="num"><b>40 / 41</b></td><td><b>几乎垫底</b>（越低越累）</td></tr>
+    <tr><td>满意度得分</td><td class="num">9.2</td><td class="num">1 / 41</td><td>⚠️ 见下方口径纠正</td></tr>
+    <tr><td>样本量</td><td class="num">薪资 14 / 工时 16 / 强度 5 / 满意度 <b>1</b></td><td class="num">—</td><td>满意度只有 1 条，无效</td></tr>
+  </table>
+
+  <div class="box bad">
+    <b>必须纠正旧报告的一处误导：</b>那一行「满意度得分 9.2、全场第 1」是<b>基于 1 条样本</b>算出来的（<code>samples.satisfy = 1</code>）。单条样本在统计上不成立，不能用来证明「金蝶员工满意度最高」。这也是本站一贯的原则：<b>样本 &lt; 10 只能标「样本不足」，不能给高分</b>。本次实测用 154 条评论 + 27 条牛客评价重做了满意度，结论完全不同（见第 1 节）。
+  </div>
+
+  <h3>旧数据与本次实测的交叉验证</h3>
+  <table>
+    <tr><th>维度</th><th>旧排名（11-13）</th><th>本次实测（11-27）</th><th>结论</th></tr>
+    <tr><td>工时</td><td>11.5 h（n=16）</td><td>技术/产品部中位数 <b>12.0 h</b>（n=6），全员中位 11.5 h（n=11）</td><td><span class="tag t-good">互相印证</span> 两次独立采集落在 11.5–12 h</td></tr>
+    <tr><td>强度</td><td>得分 0，第 40/41</td><td>11 条里 55% 在 19 点后下班，最晚 22:00；员工原话「研发中心早 9 晚 9 周六加班」</td><td><span class="tag t-good">互相印证</span></td></tr>
+    <tr><td>满意度</td><td>9.2（n=1，无效）</td><td>六维实测综合 <b>4.1 / 10</b>；人对人 6.5、流程 3.0</td><td><span class="tag t-bad">旧结论作废</span></td></tr>
+    <tr><td>时薪</td><td>97 元，第 37/41</td><td>本岗 30–60K×14 → 若按 12 h 折算，时薪仍偏低</td><td><span class="tag t-good">方向一致</span></td></tr>
+  </table>
+  <p class="muted">一句话：<b>旧排名把金蝶判为「工时偏长、强度垫底、时薪低」的中下游公司，这个判断是稳的；唯一错的是那条「满意度第 1」，源于样本量 1。</b></p>
+</section>
+
+<!-- ========== 1. 六维 ========== -->
+<section>
+  <h2>1 · 六维口碑实测（n 全部标注）</h2>
+  <table>
+    <tr><th>维度</th><th class="num">得分</th><th>关键证据</th><th class="num">样本</th></tr>
+    <tr><td>工作强度 / 加班</td><td class="num"><b>3.0</b></td><td>技术/产品部在岗中位 12.0 h，最狠 09:30–22:00；运维/客户成功 9 h 准点。研发中心「早 9 晚 9 周六加班」</td><td class="num">11 条工时<br>+ 154 评论</td></tr>
+    <tr><td>管理与流程</td><td class="num"><b>3.0</b></td><td>「四五个领导，一会儿要质量一会儿要效率」「需求自己没想好就要求第二天上线」</td><td class="num">5 条直达</td></tr>
+    <tr><td>稳定性（小微）</td><td class="num"><b>3.5</b></td><td>研发 −30.3%；小微传「测试年底减半」（未应验），当事人 9 月离开、补偿「不到 2N」；深圳在谈「总部员工转外包」</td><td class="num">ESG + 3 条</td></tr>
+    <tr><td>成长 / 技术</td><td class="num"><b>4.0</b></td><td>「金蝶基本上都是应用开发」「技术栈比较封闭」——但这两条指向应用开发/实施，不指向算法岗</td><td class="num">4 条</td></tr>
+    <tr><td>薪酬兑现</td><td class="num"><b>5.0</b></td><td>年终奖月数中位 <b>2 个月</b>（=14 薪达标），1/4 人只拿 1 个月；测试岗 5 年只发 1 万；<b>4 月下旬才发</b></td><td class="num">12 条月数</td></tr>
+    <tr><td><b>氛围（人对人）</b></td><td class="num"><b>6.5</b></td><td>「领导特别耐心」「有问题立马给反馈」「食堂便宜好吃」——同事与带教是这家公司最拿得出手的部分</td><td class="num">8 条正面</td></tr>
+  </table>
+  <div class="box warn"><b>结构性结论：</b>金蝶的问题不在「人」，在「流程」。人对人可以到 6.5 分，流程只能到 3.0 分 —— 压垮人的不是同事，是<b>多头指挥 + 需求不过脑 + 加班不给钱</b>。</div>
+</section>
+
+<!-- ========== 2. 稳定性 ========== -->
+<section>
+  <h2>2 · 稳定性：18.74% 算什么水平，年龄剪刀差说明什么</h2>
+  <table>
+    <tr><th>口径</th><th class="num">数值</th><th>来源</th></tr>
+    <tr><td>全国整体离职率</td><td class="num">14.8%</td><td>前程无忧《2026 离职与调薪调研报告》（2025 数据）</td></tr>
+    <tr><td><b>企业软件行业离职率</b></td><td class="num"><b>22.8%</b></td><td>行业调研（2023，创历史新高；2019 仅 12.4%）</td></tr>
+    <tr><td><b>金蝶整体</b></td><td class="num"><b>18.74%</b></td><td>金蝶 2025 ESG</td></tr>
+    <tr><td>金蝶 30 岁以下</td><td class="num">30.52%</td><td>ESG（腾讯同期 21.5%）</td></tr>
+    <tr><td>金蝶自愿离职率</td><td class="num">10.14%</td><td>ESG</td></tr>
+  </table>
+  <div class="brow"><span>全国平均</span><div class="bar"><i style="width:49%;background:#9aa5b1"></i></div><span class="muted">14.8%</span></div>
+  <div class="brow"><span><b>金蝶整体</b></span><div class="bar"><i style="width:62%;background:#f0a020"></i></div><span>18.7%</span></div>
+  <div class="brow"><span>软件行业</span><div class="bar"><i style="width:76%;background:#e05c4b"></i></div><span>22.8%</span></div>
+  <div class="brow"><span>金蝶 30 岁以下</span><div class="bar"><i style="width:100%;background:#c0392b"></i></div><span>30.5%</span></div>
+
+  <div class="box"><b>结论：</b>在软件行业里算<b>中等偏稳</b>（低 4.1 pct），但比全国高 3.9 pct。真正的特征不是「流动快」，是<b>「被动流出多」</b>——整体 18.74% 与自愿 10.14% 之间差 8.6 pct，对应近千人。</div>
+
+  <h3>为什么 30 岁以下流失 30.5%，30–50 岁反而增加</h3>
+  <table>
+    <tr><th class="num">年龄组</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th>变化</th></tr>
+    <tr><td class="num">30 岁以下</td><td class="num">4,895</td><td class="num">4,276</td><td class="num"><b>3,125</b></td><td>两年 −36%</td></tr>
+    <tr><td class="num">30–50 岁</td><td class="num">—</td><td class="num">7,640</td><td class="num"><b>7,873</b></td><td>+233（唯一增长）</td></tr>
+    <tr><td class="num">研发序列</td><td class="num">4,515</td><td class="num">4,265</td><td class="num"><b>2,971</b></td><td>一年 −30.3%</td></tr>
+  </table>
+  <ol>
+    <li><b>裁员是按「成本 + 可替代性」裁的</b>，不是按绩效。研发 −30.3% 砍的主要是执行层（初级开发/测试/实施），执行层的年龄结构天然偏年轻。</li>
+    <li><b>薪酬倒挂双向拉扯</b>：新算法岗能给 30–60K、行业涨薪率仅 0.9%、10 年老员工说「没涨」→ 新人觉得没奔头就走，老人觉得外面更差不敢动。</li>
+    <li><b>晋升通道窄</b>（职级 2-2 / 3-2），3 年看不到路径的年轻人会走；35+ 已熬到中坚反而稳。</li>
+    <li><b>「用加班换晋升」的叙事在年轻人这里失效</b>——「加班换不来晋升和健康，顶多换个虚名」。</li>
+    <li><b>30–50 岁增长是「被动稳定」</b>：35+ 在软件行业跳槽难 + 公司保留业务骨干 + 招聘端补资深 AI 人才。</li>
+  </ol>
+  <div class="box warn"><b>说明什么（四条）：</b>①组织从金字塔变<b>橄榄型</b>，稳但创新力下降；②<b>对新人友好度低</b>（员工原话「部门全是 30+，最年轻就我一个实习生」）；③这是<b>「被动收缩型」公司</b>，不是「高流动型」——风险是你不知道下一刀切哪里；④<b>30 岁上下的候选人落在唯一增长的区间，属于安全区</b>，真正危险的是 27 岁以下新人和纯执行岗。</div>
+</section>
+
+<!-- ========== 3. 岗位判断 ========== -->
+<section>
+  <h2>3 · 这个岗位值不值得去</h2>
+  <table>
+    <tr><th style="width:150px">项目</th><th>实际</th><th>判断</th></tr>
+    <tr><td>招聘人数</td><td>猎聘实页「<b>招 1 人</b>」「今日更新」（刷新重置，无法推断挂了多久）</td><td>此前「已招 3 个月」的说法<b>已撤回</b></td></tr>
+    <tr><td>是否 0–1 新岗</td><td>JD 要求「<b>独立负责</b>中等复杂度模块<b>从需求到上线的完整闭环</b>」；1–5 年却要覆盖库存运筹+需求预测+现金流+异常检测四个领域；招 1 人却要求 Docker/MLOps</td><td><span class="tag t-warn">很可能是</span> 需面试验证</td></tr>
+    <tr><td>薪资带宽</td><td>BOSS 30–50K×14 ／ 猎聘 <b>30–60K×14</b>；同司算法岗曾有 <b>(N+12)×15</b> 先例</td><td>按 55K 锚、42–48K 落</td></tr>
+    <tr><td>部门位置</td><td>小微事业部（星辰）：订阅 11.42 亿（+22.7%）、9.8 万客户，但 <b>NDR 仅 94%</b></td><td>不是主战场，但增长不慢</td></tr>
+  </table>
+
+  <h3>灵基 vs 星辰：一个方向，不做两面清单</h3>
+  <div class="two">
+    <div class="box good" style="margin:0">
+      <b>灵基（Lingee）——值得去</b><br>
+      金蝶<b>唯一真投钱、真签单、真扩编</b>的方向：发布 2 个月签 26 家客户、合同 6.05 亿（+159%）、全年目标 1 万付费客户、2030 年 140 亿的赌注全压在这。它累（晚 9–10 点、周末），但那是<b>高点位的代价</b>。
+    </div>
+    <div class="box warn" style="margin:0">
+      <b>星辰算法岗——可去，但要谈清条件</b><br>
+      同样加班，攒的是「给 9.8 万小微客户算补货点」。价值真实（可迁移的供应链算法），但<b>市场定价低于灵基经验</b>。去的话必须把 KPI、数据权限、资源写进 offer。
+    </div>
+  </div>
+  <p class="muted">如果首要目标是 WLB / 稳定：<b>两个都不建议</b>。2026 年的金蝶整体处在「降本 + AI 冲刺」双压里，要换的不是部门而是公司。</p>
+</section>
+
+<!-- ========== 4. AI 落地 ========== -->
+<section>
+  <h2>4 · AI 怎么融进 SaaS 并提客单价（面试可直接讲）</h2>
+  <p><b>商业逻辑：</b>SaaS 涨价只有三条路——涨基础价（客户立刻比价）、卖增值模块（主战场）、按用量/结果（长期）。AI 的价值不在功能多，而在<b>能把回报量化</b>：库存周转 60→45 天、缺货率 8%→5%、回款误差 30%→15%。<b>只有能算出钱的增值，才敢单独定价。</b></p>
+
+  <table>
+    <tr><th>场景</th><th>客户痛点</th><th>关键设计（差异化点）</th><th>怎么收钱</th></tr>
+    <tr><td><b>智能补货</b><br>安全库存/补货点</td><td>压货与断货同时发生，现金全压在滞销 SKU 上</td><td>需求预测输出<b>分位数</b>不是点估计；安全库存随交期波动<b>滚动重算</b>；直接生成可转采购单的建议</td><td>按 SKU 数分档加价</td></tr>
+    <tr><td><b>13 周现金流预测</b></td><td>小微企业死于现金流，不是死于亏损</td><td><b>不确定性分层</b>：工资/税/还款用规则，应收回款用模型出概率；预警推到手机</td><td>老板参谋包 + 数据变现（信科已签建行/交行）</td></tr>
+    <tr><td><b>费用/发票异常</b></td><td>小微企业没有内审，税务风险看不见</td><td><b>刻意不用深度学习</b>：规则打底 + 树模型排序 + 图关系找团伙；只提示不拦截</td><td>合规包（付费意愿最强）</td></tr>
+    <tr><td><b>AI 记账</b>（已上线）</td><td>—</td><td>用于衔接：记账 +80%、报税 +60% 是<b>第一阶段（单据效率）</b>，本岗做<b>第二阶段（决策）</b></td><td>—</td></tr>
+  </table>
+
+  <div class="q"><span class="lb">最值钱的一句</span>「效率提升能<b>防守</b>（防流失），决策提升才能<b>进攻</b>（提客单价）。星辰第一阶段把记账效率提了 80%，第二阶段该做库存、资金、风险这些决策层的事——这就是我这个岗位的位置。」</div>
+
+  <h3>必答追问「怎么落地」的五句话</h3>
+  <ul>
+    <li><b>冷启动：</b>新客户没历史数据 → 先用行业先验 + 同类客户迁移，积累 3–6 个月再切自训练</li>
+    <li><b>算力：</b>补货/现金流是日级批量，<b>别一上来就上在线推理集群</b>，成本差一个数量级</li>
+    <li><b>服务化：</b>模型封成内部 API 或边车服务，<b>不要塞进 ERP 主进程</b></li>
+    <li><b>评估：</b>时序回测（不能随机切分，会穿越）+ 租户白名单灰度 + 业务指标（缺货率/周转天数/预测 MAE）</li>
+    <li><b>可解释：</b>老板会问「为什么建议补 50 件」，必须做归因，否则再准也没人信</li>
+  </ul>
+</section>
+
+<!-- ========== 5. 技能进展 ========== -->
+<section>
+  <h2>5 · 附：本轮抓取技能（web-analysis-ai）的改进</h2>
+  <p>起因是一次真实事故：<b>脉脉登录态一直有效，但抓取时用错了 browser profile，导致「7 个专题全部 0 帖」，并误判为「网站要求每天登录」。</b>定位后按「机器层 → 经验层 → 流程层」三层落库。</p>
+
+  <table>
+    <tr><th>#</th><th>问题</th><th>修法</th><th>落点</th></tr>
+    <tr><td>1</td><td>两套 profile 方案（每站点 / 统一 unified）并存且无裁决 ← 事故根因</td><td>新增「登录态单一真源」章节，优先级高于旧两节；unified 标注为空壳</td><td>SKILL.md §3.3.0</td></tr>
+    <tr><td>2</td><td>旧结论「工具无法自起浏览器」已被推翻</td><td>后台托管 + 非默认 user-data-dir 实测可行，加更正块</td><td>SKILL.md §3.2<br>EXPERIENCE §12补</td></tr>
+    <tr><td>3</td><td>小红书 cookie 存在文件里、profile 里没有，CDP 模式不注入 → 搜索区空白</td><td>默认注入 <code>cookies/xiaohongshu.json</code>（可 <code>--no-xhs-inject</code> 关）</td><td>lib/research.js</td></tr>
+    <tr><td>4</td><td>判断登录态无确定性手段</td><td>新增 <code>--doctor</code>：逐站报 profile / Cookies 库时间 / token 到期</td><td>lib/research.js</td></tr>
+    <tr><td>5</td><td>脉脉列表页正文截断 ~78 字、卡片无 href 且点了不跳转</td><td>记录真实交互（点击开<b>新标签页</b>）与详情页切分结构</td><td>sites/maimai.cn.md 坑6</td></tr>
+    <tr><td>6</td><td>环境检查表写「lib 有 9 个 js」，实际 14+4</td><td>更正并补「登录态台账」「登录态自检」两行</td><td>SKILL.md §1.1</td></tr>
+  </table>
+
+  <p><b>新增文件：</b><code>profiles/LEDGER.md</code>（站点→profile 台账，开工前必读）、<code>tools/start-crawl-chrome.cmd</code>（固定端口+profile，<b>不 taskkill 任何 Chrome</b>）。</p>
+
+  <div class="q"><span class="lb">--doctor 实际输出</span>
+[maimai] 脉脉 profile=profiles/maimai.cn　Cookies库改写=2026-11-27 14:00 (32KB)　cookieFile=✓<br>
+　└ CDP :9223 ✓ access_token 存在，到期 <b>2026-12-26</b><br>
+[xiaohongshu] 小红书 profile=（无，靠 cookie 文件注入）　cookieFile=✓<br>
+　└ cookie 文件内 web_session 存在，到期 <b>2027-11-26</b>（抓取时注入）
+  </div>
+
+  <p class="muted">顺带纠正一个流传的说法：脉脉不是「每天要重登」的站。<code>seid</code>/<code>session</code> 是 24 h 级的干扰项，真正决定登录的 <code>access_token</code> 约 30 天。</p>
+</section>
+
+<!-- ========== 方法 ========== -->
+<section>
+  <h2>方法与局限</h2>
+  <ul>
+    <li><b>脉脉有幸存者偏差</b>：愿意发帖的多是有情绪的人，3.0 分应读作「负面声音的密度」，不是「平均满意度」。</li>
+    <li><b>星辰/小微的直接样本极少</b>：全网只捞到 3 条明确指向小微的线索；有一条「小微事业部几点下班」的提问，<b>唯一的评论就是这句提问本身</b>。</li>
+    <li><b>小红书大量笔记来自销售/实施岗</b>，研发视角少，部分是转述脉脉。</li>
+    <li><b>工时样本 n=11</b>（本页取 n=11，其中技术/产品 n=6）：够看趋势，不够做精确分布。</li>
+    <li>旧排名的「满意度第 1」因样本量 1 作废，本页已用新样本重算。</li>
+  </ul>
+</section>
+
+<div class="foot">
+  Generated 2026-11-27 ｜ 原始数据留在本地工作区，本页为结论快照 ｜ 投递前请以企业最新官方 JD 与劳动合同为准
+</div>
+
+</div>
+</body>
+</html>
