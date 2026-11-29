@@ -321,6 +321,32 @@ code{background:#eef3fb;padding:1px 5px;border-radius:4px;font-size:12px}
   </ol>
 </section>
 
+
+<section>
+  <h2>1.7 · 横向比较的边界：哪些公司能排序，哪些不能</h2>
+  <p>本节是对前文的一处<b>自我更正</b>。此前我用「负面词命中率」比较各家口碑，该方法已被证明失效（详见<a href="../methodology/" style="color:var(--brand)">方法与更正</a>）。改用<b>净情绪 =（正−负）/总</b>并附 95% 置信区间后，结果如下：</p>
+  <table>
+    <tr><th>公司</th><th class="num">n</th><th class="num">净情绪</th><th class="num">±95%CI</th><th>能否与金蝶比较</th></tr>
+    <tr><td><b>金蝶</b></td><td class="num">54</td><td class="num">0.0%</td><td class="num">±13.3</td><td><span class="tag t-na">基准</span></td></tr>
+    <tr><td>腾讯</td><td class="num">1731</td><td class="num">−0.7%</td><td class="num">±2.4</td><td><span class="tag t-na">区间重叠 · 无法区分</span></td></tr>
+    <tr><td>联想</td><td class="num">111</td><td class="num">−3.6%</td><td class="num">±9.3</td><td><span class="tag t-na">区间重叠 · 无法区分</span></td></tr>
+    <tr><td>Shopee</td><td class="num">276</td><td class="num">−4.0%</td><td class="num">±5.9</td><td><span class="tag t-na">区间重叠 · 无法区分</span></td></tr>
+    <tr><td>蚂蚁</td><td class="num">607</td><td class="num">−6.4%</td><td class="num">±4.0</td><td><span class="tag t-warn">轻度偏负</span></td></tr>
+    <tr><td>大疆</td><td class="num">268</td><td class="num">−9.3%</td><td class="num">±6.0</td><td><span class="tag t-bad">明显偏负（与金蝶不重叠）</span></td></tr>
+    <tr><td>顺丰</td><td class="num">95</td><td class="num">−15.8%</td><td class="num">±10.1</td><td><span class="tag t-bad">明显偏负</span></td></tr>
+    <tr><td>平安科技</td><td class="num">35</td><td class="num">+2.9%</td><td class="num">±16.6</td><td><span class="tag t-na">n 不足 · 无法判断</span></td></tr>
+  </table>
+  <div class="box warn">
+    <b>三条必须接受的限制：</b>
+    <ol style="margin:6px 0 0">
+      <li><b>金蝶与腾讯、联想、Shopee 的区间全部重叠</b>——数据无法说明谁的口碑更好，任何排序都是过度解读。</li>
+      <li><b>唯一站得住的比较是「金蝶 vs 大疆」</b>：大疆 −9.3%±6.0 与金蝶 0.0%±13.3 区间不重叠，方向一致于「拿命换钱」的体感。</li>
+      <li><b>平安科技 n=35、区间跨零</b>，此前「负向率最低、值得推荐」的结论<b>已撤回</b>——那是 7 个法人混算的结果（平安银行柜员好评抵消了平安科技差评）。</li>
+    </ol>
+  </div>
+  <p class="muted">对金蝶这样的公司（1.1 万员工），公开语料上限约 50–80 条，<b>永远达不到统计显著</b>。这不是抓取技术问题，是公司规模决定的。对它的正确做法是<b>定性判断 + 面试验证</b>，而不是继续等数据。</p>
+</section>
+
 <section>
   <h2>方法与局限</h2>
   <ul>

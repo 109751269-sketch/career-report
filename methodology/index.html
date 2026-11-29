@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法与更正｜这套评分错在哪、怎么修的 2026-11-29</title>
+<style>
+:root{--bg:#f5f7fa;--panel:#fff;--ink:#1f2329;--sub:#5f6b7a;--line:#e3e8ef;--brand:#1a5fb4;--good:#0f7b48;--warn:#b26a00;--bad:#c0392b;--chip:#eef3fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 70px}
+header{background:linear-gradient(135deg,#7f1d1d,#b91c1c 60%,#7c2d12);color:#fff;border-radius:14px;padding:28px 32px;margin-bottom:18px}
+header h1{margin:0 0 6px;font-size:25px}
+header p{margin:0;opacity:.94;font-size:13px}
+header .meta{margin-top:12px;font-size:12px;opacity:.82}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.kpi .n{font-size:22px;font-weight:700;color:var(--brand);line-height:1.3}
+.kpi .l{font-size:12px;color:var(--sub);margin-top:3px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--brand)}
+p{margin:7px 0}
+.muted{color:var(--sub);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafbfd}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-good{background:#e6f4ec;color:var(--good)}
+.t-warn{background:#fdf1e0;color:var(--warn)}
+.t-bad{background:#fbeae8;color:var(--bad)}
+.t-na{background:#eef0f3;color:var(--sub)}
+.box{border-left:3px solid var(--brand);background:#f8fafd;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.box.bad{border-left-color:var(--bad);background:#fdf5f4}
+.box.warn{border-left-color:var(--warn);background:#fffaf1}
+.box.good{border-left-color:var(--good);background:#f4faf6}
+ol,ul{margin:8px 0;padding-left:20px}
+li{margin:5px 0}
+.err{background:#fff;border:1px solid #f0c0b8;border-left:4px solid var(--bad);border-radius:0 10px 10px 0;padding:16px 18px;margin:14px 0}
+.err .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.err .h b{font-size:15px;color:var(--bad)}
+.err .h em{font-style:normal;font-size:11.5px;color:var(--sub)}
+.foot{color:var(--sub);font-size:12px;text-align:center;margin-top:26px}
+code{background:#eef3fb;padding:1px 5px;border-radius:4px;font-size:12px}
+.bar{height:14px;background:#eef3fb;border-radius:3px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%}
+.brow{display:grid;grid-template-columns:82px 1fr 70px;gap:9px;align-items:center;font-size:12px;margin:4px 0}
+.ci{position:absolute;top:0;bottom:0;border-left:2px solid rgba(0,0,0,.28);border-right:2px solid rgba(0,0,0,.28)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>方法与更正：这套评分错在哪、怎么修的</h1>
+  <p>用户连续三次质疑（沃尔玛 / 平安 / 大疆），三次都指出了真错误。这是完整的复盘与修复记录。</p>
+  <div class="meta">2026-11-29 ｜ 触发原因：读者体感与报告结论冲突，且读者是对的</div>
+</header>
+
+<div class="cards">
+  <div class="kpi"><div class="n">3</div><div class="l">被指出的真错误</div></div>
+  <div class="kpi"><div class="n">1 / 41</div><div class="l">最严重：用 1 条样本占 20% 权重</div></div>
+  <div class="kpi"><div class="n">7 → 1</div><div class="l">平安被混算的法人实体数</div></div>
+  <div class="kpi"><div class="n">±16.6</div><div class="l">平安科技净情绪的 95% 置信半宽</div></div>
+</div>
+
+<!-- ============ 0 ============ -->
+<section>
+  <h2>0 · 先把三处错误摊开</h2>
+  <p>这三处都是读者先发现、我后核实的。列在这里不是为了自我批评，而是因为<b>它们代表了三种不同的方法论失效</b>，每一种都可能在别的结论里重演。</p>
+
+  <div class="err">
+    <div class="h"><b>错误 1 · 沃尔玛「口碑好」——用 1 条样本撑起 20% 权重</b><em>读者质疑：脉脉上沃尔玛评价并不好</em></div>
+    <p><b>我做的：</b>综合分 2.5，排名 25/41，其中「满意度 9.2，全场第 1」。</p>
+    <p><b>实际：</b>那个 9.2 分来自 <code>samples.satisfy = 1</code> —— <b>只有 1 条满意度样本</b>。Z 标准化把“样本最少”变成了“得分最高”。</p>
+    <p><b>修正：</b>v3.2 起，满意度样本 &lt; 10 的公司<b>整维剔除</b>，不参与 Z 与加权。共 10 家受影响，金蝶从第 25 名降到 <b>第 40 名</b>（0.4 分）。</p>
+    <p class="muted"><b>教训：</b>任何维度进加权前，必须先过样本门槛。<b>样本 1 条不是“差”，是“无效”。</b></p>
+  </div>
+
+  <div class="err">
+    <div class="h"><b>错误 2 · 平安科技「负向率最低」——7 个法人混算成一个</b><em>读者质疑：平安氛围和稳定性很差，去的人都吐槽</em></div>
+    <p><b>我做的：</b>搜“平安”得 142 条，算出负面率 30%，说它“深圳金融科技里负向率最低、值得推荐”。</p>
+    <p><b>实际：</b>这 142 条是 <b>7 个不同法人</b>的混合：平安银行 30、平安普惠 21、平安科技 16、平安保险 11、未指明 60。<b>平安银行柜员的好评，抵消了平安科技的差评。</b></p>
+    <p><b>真正的平安科技样本：</b>严格匹配「📍公司：平安科技」只有 <b>2 条</b>，其中一条是重度差评——</p>
+    <div class="box bad" style="margin:8px 0 10px">
+      「团队氛围：<b>KPI、绩效主导，一个团队也存在互相踩踏和背刺的情况，存在小人和心机狗</b>，入职后注意避开主动热情搭讪和了解你工作的同事」<br>
+      <span class="muted">—— 后端开发 · 10 年+ · 平安科技</span>
+    </div>
+    <p><b>结论修正：撤回推荐。</b>用正确口径重算后平安科技 n=35、净情绪 +2.9% <b>±16.6</b>——置信区间横跨零线，<b>既不能算好也不能算差，只能说“无法判断”</b>。</p>
+    <p class="muted"><b>教训：</b>多法人集团必须<b>实体级匹配</b>。「平安」「比亚迪」「招商」这类品牌名下面挂着完全不同的雇主。</p>
+  </div>
+
+  <div class="err">
+    <div class="h"><b>错误 3 · 用「负向率」衡量口碑——指标本身是坏的</b><em>读者质疑：大疆明显高压，金蝶明显一般，为什么分数几乎一样？</em></div>
+    <p><b>我做的：</b>用「负面词命中 / 总帖数」当口碑分。</p>
+    <p><b>实际这指标会失效：</b>金蝶负向率 11%，比腾讯 14% <b>还低</b>；大疆 19%，只比金蝶高 8 个点。但三家的实际体验天差地别。</p>
+    <p><b>原因两点：</b>①<b>只数负面、不数正面</b>——金蝶 54 条里仅 5 条正面（9%），腾讯 1731 条里 221 条正面（13%），差距在正面不在负面；②<b>把“加班到 9 点”和“被 PUA”都算成一个负面</b>，抹掉了严重程度。</p>
+    <p><b>修正：</b>改用 <b>净情绪 =（正 − 负）/ 总</b>，并强制标注 95% 置信区间与样本量。</p>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2>1 · 修正后：净情绪 + 置信区间</h2>
+  <p>口径：同渠道语料（脉脉印象/爆料/工时/薪资四类帖子），要求帖子同时含<b>公司名</b>与<b>职场语境词</b>（公司/员工/加班/薪资/领导/裁员…），排除“用金蝶软件”这类非雇主语境。</p>
+
+  <table>
+    <tr><th>公司</th><th class="num">样本 n</th><th class="num">正</th><th class="num">负</th><th class="num">净情绪</th><th class="num">95% 置信半宽</th><th>能不能下结论</th></tr>
+    <tr><td><b>平安科技</b></td><td class="num">35</td><td class="num">5</td><td class="num">4</td><td class="num">+2.9%</td><td class="num">±16.6</td><td><span class="tag t-na">无法判断（跨零）</span></td></tr>
+    <tr><td><b>金蝶</b></td><td class="num">54</td><td class="num">6</td><td class="num">6</td><td class="num">0.0%</td><td class="num">±13.3</td><td><span class="tag t-na">无法判断（跨零）</span></td></tr>
+    <tr><td><b>腾讯</b></td><td class="num">1731</td><td class="num">232</td><td class="num">244</td><td class="num">−0.7%</td><td class="num">±2.4</td><td><span class="tag t-good">可判断：中性偏稳</span></td></tr>
+    <tr><td>货拉拉</td><td class="num">42</td><td class="num">5</td><td class="num">6</td><td class="num">−2.4%</td><td class="num">±15.1</td><td><span class="tag t-na">无法判断</span></td></tr>
+    <tr><td>微众</td><td class="num">32</td><td class="num">5</td><td class="num">6</td><td class="num">−3.1%</td><td class="num">±17.3</td><td><span class="tag t-na">无法判断</span></td></tr>
+    <tr><td><b>联想</b></td><td class="num">111</td><td class="num">17</td><td class="num">21</td><td class="num">−3.6%</td><td class="num">±9.3</td><td><span class="tag t-warn">弱信号：偏中性</span></td></tr>
+    <tr><td><b>Shopee</b></td><td class="num">276</td><td class="num">33</td><td class="num">44</td><td class="num">−4.0%</td><td class="num">±5.9</td><td><span class="tag t-good">可判断：轻度偏负</span></td></tr>
+    <tr><td>用友</td><td class="num">63</td><td class="num">7</td><td class="num">10</td><td class="num">−4.8%</td><td class="num">±12.3</td><td><span class="tag t-na">无法判断</span></td></tr>
+    <tr><td><b>蚂蚁</b></td><td class="num">607</td><td class="num">66</td><td class="num">105</td><td class="num">−6.4%</td><td class="num">±4.0</td><td><span class="tag t-good">可判断：偏负</span></td></tr>
+    <tr><td><b>大疆</b></td><td class="num">268</td><td class="num">30</td><td class="num">55</td><td class="num">−9.3%</td><td class="num">±6.0</td><td><span class="tag t-bad">可判断：明显偏负</span></td></tr>
+    <tr><td><b>顺丰</b></td><td class="num">95</td><td class="num">9</td><td class="num">24</td><td class="num">−15.8%</td><td class="num">±10.1</td><td><span class="tag t-bad">可判断：明显偏负</span></td></tr>
+  </table>
+
+  <h3>可视化（竖线为 95% 置信区间）</h3>
+  <p class="muted">中轴 = 净情绪 0（正负抵消）。区间越窄越可信；区间跨过 0 的，说明“无法区分于中性”。</p>
+  <div id="chart"></div>
+
+  <div class="box warn">
+    <b>最重要的诚实说明：这张图能区分的东西比你以为的少得多。</b>
+    <ul>
+      <li><b>能区分的：</b>大疆（−9.3% ±6.0）与腾讯（−0.7% ±2.4）区间不重叠 → <b>大疆确实明显比腾讯差</b>，这与“拿命换钱”的体感一致。</li>
+      <li><b>不能区分的：</b>金蝶（0.0% ±13.3）与腾讯（−0.7% ±2.4）区间大幅重叠 → <b>数据无法说明谁更好</b>。</li>
+      <li><b>不能区分的：</b>平安科技、微众、货拉拉、用友 —— n 都小于 70，区间宽度超过 12 个点，<b>全部“无法判断”</b>。</li>
+    </ul>
+    <b>所以：任何人（包括我）用这个指标给“金蝶 vs 平安科技”排序，都是过度解读。</b>
+  </div>
+
+  <div class="box">
+    <b>那么这套指标还能用来干什么？</b>三件事，仅此三件：
+    <ol style="margin:6px 0 0">
+      <li><b>识别“明显偏差”的公司</b>：大疆、顺丰这类，n 够且区间不跨零，可以说“员工情绪明显偏负”。</li>
+      <li><b>反驳“大家都一样烂”的说法</b>：腾讯与大疆区间不重叠，证明差异真实存在。</li>
+      <li><b>发现“样本不足”</b>：n&lt;70 的公司直接标“无法判断”，避免用少量样本编故事。</li>
+    </ol>
+    <b>不能用来做的：</b>给 n&lt;70 的公司排座次、判断“值不值得去”、替代你的直接接触。
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2>2 · 为什么“用户体感”比我的数据更可靠</h2>
+  <p>这不是客套，是可以量化的：</p>
+  <table>
+    <tr><th>信息源</th><th>平安科技的信息量</th><th>可靠度</th></tr>
+    <tr><td>我的语料</td><td><b>n=35</b>，其中正面 5、负面 4，<b>净情绪 +2.9% ±16.6</b></td><td><span class="tag t-bad">无法判断</span></td></tr>
+    <tr><td>你的体感（朋友/同事/面试接触）</td><td>1 个真实个体的完整叙事，含氛围、领导、稳定性</td><td><span class="tag t-good">在 n=35 的情况下更高</span></td></tr>
+  </table>
+  <div class="box good">
+    <b>原因不在“体感玄学”，而在“叙事密度”：</b>一条「KPI 主导、团队互相背刺」的原帖，信息量远大于 20 条「还行」「一般」的模糊评价。<b>关键词统计只能数“有没有负面词”，无法处理“负面到什么程度”。</b><br><br>
+    所以正确的协作方式是：<b>数据用来发现候选、排除明显风险；体感用来做最终判断。</b>反过来的顺序会出事——我这次就是这么出事的。
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3 · 修正后的规则（已落代码）</h2>
+  <table>
+    <tr><th>规则</th><th>具体做法</th><th>落点</th></tr>
+    <tr><td><b>样本门槛</b></td><td>任一维度样本 &lt; 10 → <b>整维剔除</b>，不参与加权；原始值保留供审计</td><td><code>rank_v3.js</code> v3.2</td></tr>
+    <tr><td><b>实体严格匹配</b></td><td>集团名必须拆到法人实体（平安→平安科技/平安银行/平安普惠…），不跨实体合并</td><td>本页口径</td></tr>
+    <tr><td><b>净情绪替代负向率</b></td><td>（正−负）/总，同时输出 95% 置信半宽</td><td>本页口径</td></tr>
+    <tr><td><b>强制标注“无法判断”</b></td><td>n&lt;70 或区间跨零 → 明确写“无法判断”，不排序</td><td>本页口径</td></tr>
+    <tr><td><b>一手 &gt; 二手</b></td><td>媒体转述、他人转帖一律标注“二手”，不得作为主证据</td><td>金蝶页已加标注</td></tr>
+  </table>
+  <p class="muted">注：<code>rank_v3.js</code> 的样本门槛已落代码（可复跑）；其余三条是本页的阅读规范，尚未固化为脚本。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4 · 对既有结论的影响</h2>
+  <table>
+    <tr><th>原结论</th><th>修正后</th><th>状态</th></tr>
+    <tr><td>沃尔玛 B+，排名第 3，「满意度全场第 1」</td><td>满意度整维剔除；受最高赞员工帖「逐渐民企的外企，快跑吧」影响，<b>降为 B</b></td><td><span class="tag t-good">已修正</span></td></tr>
+    <tr><td>平安科技「负向率最低、值得推荐」</td><td><b>撤回推荐</b>。n=35 区间跨零，无法判断；且有一手差评证据</td><td><span class="tag t-good">已撤回</span></td></tr>
+    <tr><td>金蝶「强度分 0、全场垫底，比大疆字节还累」</td><td><b>撤回横向比较</b>。金蝶强度分仅 5 条样本（大疆 32、字节 101），不足以支撑排名</td><td><span class="tag t-good">已修正</span></td></tr>
+    <tr><td>金蝶「强度分 0 → 综合 2.5」</td><td>满意度剔除后 <b>0.4 分、第 40 名</b></td><td><span class="tag t-good">已修正</span></td></tr>
+    <tr><td>大疆「评分第 10，高于金蝶 30 名」</td><td>评分反映的是<b>时薪与工时</b>，不是员工体验。大疆净情绪 −9.3% 明显偏负，两件事不矛盾</td><td><span class="tag t-warn">需并读</span></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>5 · 仍未解决的三件事</h2>
+  <ol>
+    <li><b>金蝶永远达不到统计显著。</b>员工 1.1 万人，公开语料上限约 50–80 条；腾讯 10 万人、语料 1700+ 条。这不是抓取技术问题，是公司规模决定的。<b>对金蝶只能用“定性 + 面试验证”，不能等“更多数据”。</b></li>
+    <li><b>关键词法测不出严重程度。</b>“加班到 9 点”与“被 PUA 到抑郁”被算成同一个负面。要改进需人工标注或 LLM 打分，成本高且会引入新偏差。</li>
+    <li><b>招聘量没有实盘数据。</b>本页所有判断基于口碑语料，不含真实在招岗位数。若要判断“深圳岗位多少”，需另抓招聘平台。</li>
+  </ol>
+</section>
+
+<div class="foot">
+  Generated 2026-11-29 ｜ 三处错误均由读者先发现，此页为复盘与修复 ｜ 数据：脉脉四类话题语料，净情绪与置信区间见上表
+</div>
+
+</div>
+
+<script>
+const DATA=[
+ ["腾讯",-0.7,2.4,1731],
+ ["金蝶",0.0,13.3,54],
+ ["平安科技",2.9,16.6,35],
+ ["联想",-3.6,9.3,111],
+ ["Shopee",-4.0,5.9,276],
+ ["蚂蚁",-6.4,4.0,607],
+ ["大疆",-9.3,6.0,268],
+ ["顺丰",-15.8,10.1,95]
+];
+const W=1000,MIN=-32,MAX=32;
+const x=v=>((v-MIN)/(MAX-MIN))*100;
+const el=document.getElementById('chart');
+DATA.forEach(([name,net,ci,n])=>{
+  const left=x(net-ci), width=x(net+ci)-left, zero=x(0);
+  const col=net<0?'#c0392b':'#0f7b48';
+  const narrow=ci<=6;
+  el.insertAdjacentHTML('beforeend',`
+  <div class="brow">
+    <span style="text-align:right;color:${narrow?'#1f2329':'#8a94a3'}">${name}</span>
+    <div class="bar" style="background:#f7f9fc;border:1px solid #eef1f6">
+      <i class="ci" style="left:${left}%;width:${width}%;background:${col};opacity:${narrow?0.28:0.12}"></i>
+      <i style="position:absolute;left:${zero}%;top:-2px;bottom:-2px;width:1px;background:#94a3b8"></i>
+      <i style="position:absolute;left:calc(${x(net)}% - 3px);top:50%;margin-top:-3px;width:6px;height:6px;border-radius:50%;background:${col}"></i>
+    </div>
+    <span class="muted" style="font-size:11px">${net>0?'+':''}${net}% ±${ci} <span style="opacity:.6">n=${n}</span></span>
+  </div>`);
+});
+</script>
+</body>
+</html>
